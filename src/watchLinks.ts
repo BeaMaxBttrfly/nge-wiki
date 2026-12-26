@@ -14,4 +14,3 @@ function moviePath(title: string, id: string) {
 function episodePath(episode: { title: string; episode_number: number }) {
   return `${ANIYAN_SEARCH}watch/neon-genesis-evangelion-d0uqe/${episode.episode_number}?lang=sub`
 }
-
