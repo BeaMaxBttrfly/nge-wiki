@@ -3,6 +3,7 @@ import DetailLayout, { DetailNotFound } from '../components/DetailLayout'
 import ErrorState from '../components/ErrorState'
 import LoadingState from '../components/LoadingState'
 import useEpisodes from '../hooks/useEpisodes'
+import { buildAniyanWatchUrl } from '../watchLinks'
 
 export default function EpisodeDetailPage() {
   const { id } = useParams()
@@ -25,6 +26,7 @@ export default function EpisodeDetailPage() {
         { label: 'Air date', value: episode.air_date },
       ]}
       description={episode.synopsis}
+      watchUrl={buildAniyanWatchUrl('Neon Genesis Evangelion', episode.title, episode.id, episode.episode_number)}
     >
       <div className="detail-art episode-art" aria-hidden="true">
         <span className="art-kicker">NEON GENESIS / ARCHIVE</span>

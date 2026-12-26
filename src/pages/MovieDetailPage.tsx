@@ -3,6 +3,7 @@ import DetailLayout, { DetailNotFound } from '../components/DetailLayout'
 import ErrorState from '../components/ErrorState'
 import LoadingState from '../components/LoadingState'
 import useMovies from '../hooks/useMovies'
+import { buildAniyanWatchUrl } from '../watchLinks'
 
 export default function MovieDetailPage() {
   const { id } = useParams()
@@ -25,6 +26,7 @@ export default function MovieDetailPage() {
         { label: 'Runtime', value: `${movie.runtime} min` },
       ]}
       description={movie.synopsis}
+      watchUrl={buildAniyanWatchUrl(movie.title, movie.title, movie.id)}
     >
       <div className="detail-art movie-art" aria-hidden="true">
         <span className="art-kicker">NEON GENESIS / CINEMA</span>

@@ -1,75 +1,63 @@
-# React + TypeScript + Vite
+# NGE Archive
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A responsive Evangelion archive built with React, TypeScript, and Vite. Browse episode and movie records, explore character profiles and portraits, and follow UK JustWatch searches from episode and movie detail pages to check current legal availability.
 
-Currently, two official plugins are available:
+The archive does not host or play video. Streaming availability varies by region and can change over time.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Requirements
 
-## React Compiler
+- Node.js `^20.19.0` or `>=22.12.0`
+- npm
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Getting started
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```sh
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Vite prints the local development URL after startup.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Scripts
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the Vite development server |
+| `npm run build` | Type-check and create the production build in `dist/` |
+| `npm run preview` | Serve the production build locally |
+| `npm run lint` | Run ESLint |
+| `npm test` | Run the Vitest test suite |
 
+## Pages
+
+- `/` — archive home
+- `/episodes` — episode index
+- `/episodes/:id` — episode details with a series-level JustWatch UK search
+- `/movies` — movie index
+- `/movies/:id` — movie details with a title-specific JustWatch UK search
+- `/characters` — character index
+- `/characters/:id` — character profile
+
+Episode detail pages search JustWatch for *Neon Genesis Evangelion*, since the API has no episode-specific provider or watch identifiers. Movie pages search by the movie's API title. Both links open a JustWatch UK search page—not direct playback—in a new tab; availability and results may vary.
+
+## Data sources
+
+- Episodes: `https://nge-api.dev/v1/episodes`
+- Movies: `https://nge-api.dev/v1/movies`
+- Character records: [`src/data/characters.json`](./src/data/characters.json)
+- Character portraits: image files in `public/` (PNG and WebP)
+
+Episode and movie pages load archive records from the API. Character records and portrait paths are maintained locally.
+
+## Project layout
+
+```text
+src/
+  components/   Shared layout, navigation, loading, and archive components
+  data/         Local character records
+  hooks/        Episode and movie API data hooks
+  pages/        Home, index, and detail routes
+  App.tsx       Application routes
+  App.css       Archive styles
+public/         Static assets and character portraits
 ```
