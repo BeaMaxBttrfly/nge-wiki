@@ -7,19 +7,6 @@ export function buildAniyanWatchUrl(query: string, title: string, id: string, ep
   return moviePath(title, id)
 }
 
-function pathSlug(value: string) {
-  return value
-    .normalize('NFKD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '') || 'record'
-}
-
-function movieSlug(title: string, id: string) {
-  return `${pathSlug(title)}-${pathSlug(id)}`
-}
-
 function moviePath(title: string, id: string) {
   return `${ANIYAN_SEARCH}search?keyword=${encodeURIComponent(title)}`
 }
