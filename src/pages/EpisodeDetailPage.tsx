@@ -26,7 +26,7 @@ export default function EpisodeDetailPage() {
         { label: 'Air date', value: episode.air_date },
       ]}
       description={episode.synopsis}
-      watchUrl={buildAniyanWatchUrl('Neon Genesis Evangelion', episode.title, episode.id, episode.episode_number)}
+      watchUrl={buildAniyanWatchUrl('Neon Genesis Evangelion', episode.episode_number)}
     >
       <div className="detail-art episode-art" aria-hidden="true">
         <span className="art-kicker">NEON GENESIS / ARCHIVE</span>

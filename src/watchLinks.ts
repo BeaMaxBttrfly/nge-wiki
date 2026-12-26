@@ -1,13 +1,13 @@
 const ANIYAN_SEARCH = 'https://aniyan.to/'
 
-export function buildAniyanWatchUrl(query: string, title: string, id: string, episodeNumber?: number) {
+export function buildAniyanWatchUrl(title: string, episodeNumber?: number) {
   if (episodeNumber !== undefined) {
     return episodePath({ title, episode_number: episodeNumber })
   }
-  return moviePath(title, id)
+  return moviePath(title)
 }
 
-function moviePath(title: string, id: string) {
+function moviePath(title: string) {
   return `${ANIYAN_SEARCH}search?keyword=${encodeURIComponent(title)}`
 }
 

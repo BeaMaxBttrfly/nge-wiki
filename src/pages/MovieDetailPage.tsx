@@ -26,7 +26,7 @@ export default function MovieDetailPage() {
         { label: 'Runtime', value: `${movie.runtime} min` },
       ]}
       description={movie.synopsis}
-      watchUrl={buildAniyanWatchUrl(movie.title, movie.title, movie.id)}
+      watchUrl={buildAniyanWatchUrl(movie.title)}
     >
       <div className="detail-art movie-art" aria-hidden="true">
         <span className="art-kicker">NEON GENESIS / CINEMA</span>
