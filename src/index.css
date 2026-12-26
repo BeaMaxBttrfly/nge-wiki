@@ -1,0 +1,22 @@
+:root {
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  color: #ebe7dc;
+  background: #090909;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  --red: #e52b20;
+  --ink: #090909;
+  --paper: #ebe7dc;
+  --muted: #a6a39b;
+  --line: rgba(235, 231, 220, 0.16);
+}
+
+* { box-sizing: border-box; }
+html { background: #090909; }
+body { margin: 0; min-width: 320px; min-height: 100vh; }
+button, input { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+a { color: inherit; }
+img { max-width: 100%; display: block; }
+::selection { background: var(--red); color: white; }

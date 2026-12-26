@@ -1,0 +1,65 @@
+[
+  {
+    "id": "shinji",
+    "name": "Shinji Ikari",
+    "nameJapanese": "碇シンジ",
+    "role": "Third Child / EVA-01 Pilot",
+    "affiliation": "NERV",
+    "description": "A reserved teenager who becomes the pilot of Evangelion Unit-01 and struggles with responsibility, isolation, and human connection.",
+    "image": "/shinji.png"
+  },
+  {
+    "id": "rei",
+    "name": "Rei Ayanami",
+    "nameJapanese": "綾波レイ",
+    "role": "First Child / EVA-00 Pilot",
+    "affiliation": "NERV",
+    "description": "A mysterious, withdrawn pilot whose origins and connection to Gendo Ikari and SEELE remain central to the Human Instrumentality Project.",
+    "image": "/rei.png"
+  },
+  {
+    "id": "asuka",
+    "name": "Asuka Langley Soryu",
+    "nameJapanese": "惣流・アスカ・ラングレー",
+    "role": "Second Child / EVA-02 Pilot",
+    "affiliation": "NERV",
+    "description": "A fiercely confident Eva pilot from Germany who conceals deep personal insecurity behind a competitive and confrontational exterior.",
+    "image": "/asuka.png"
+  },
+  {
+    "id": "misato",
+    "name": "Misato Katsuragi",
+    "nameJapanese": "葛城ミサト",
+    "role": "Operations Director",
+    "affiliation": "NERV",
+    "description": "NERV's tactical operations chief and Shinji's guardian, balancing command responsibility with unresolved trauma from Second Impact.",
+    "image": "/misato.png"
+  },
+  {
+    "id": "gendo",
+    "name": "Gendo Ikari",
+    "nameJapanese": "碇ゲンドウ",
+    "role": "NERV Commander",
+    "affiliation": "NERV / SEELE",
+    "description": "The enigmatic commander of NERV and Shinji's estranged father, pursuing Instrumentality to reunite with Yui Ikari.",
+    "image": "/gendo.png"
+  },
+  {
+    "id": "ritsuko",
+    "name": "Ritsuko Akagi",
+    "nameJapanese": "赤木リツコ",
+    "role": "MAGI Supervisor",
+    "affiliation": "NERV",
+    "description": "NERV's chief scientist, responsible for Evangelion systems, the MAGI supercomputer, and the Eva pilot development project.",
+    "image": "/ritsuko.png"
+  },
+  {
+    "id": "kaworu",
+    "name": "Kaworu Nagisa",
+    "nameJapanese": "渚カヲル",
+    "role": "First Boy / Adam Vessel",
+    "affiliation": "SEELE",
+    "description": "A charismatic and enigmatic boy who forms a profound bond with Shinji and reveals the hidden nature of Tabris and the Angels.",
+    "image": "/kaworu.webp"
+  }
+]
