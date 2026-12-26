@@ -8,6 +8,7 @@ interface DetailLayoutProps {
   backTo: string
   metadata: { label: string; value: string }[]
   description: string
+  watchUrl?: string
   children: ReactNode
 }
 
@@ -18,6 +19,7 @@ export default function DetailLayout({
   backTo,
   metadata,
   description,
+  watchUrl,
   children,
 }: DetailLayoutProps) {
   return (
@@ -38,6 +40,11 @@ export default function DetailLayout({
               ))}
             </dl>
             <p className="detail-description">{description}</p>
+            {watchUrl && (
+              <a className="detail-watch" href={watchUrl} target="_blank" rel="noopener noreferrer">
+                Watch Here <span aria-hidden="true">↗</span>
+              </a>
+            )}
           </section>
           <aside className="detail-visual" aria-label={`${title} visual`}>
             {children}

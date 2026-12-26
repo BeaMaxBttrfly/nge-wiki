@@ -62,6 +62,11 @@ describe('episode and movie detail routes', () => {
     expect(screen.getByText('使徒、襲来')).toBeTruthy()
     expect(screen.getByText('1995-10-04')).toBeTruthy()
     expect(screen.getByText(episode.synopsis)).toBeTruthy()
+    const watchLink = screen.getByRole('link', { name: /watch here/i })
+    expect(watchLink.getAttribute('href'))
+      .toBe('https://www.justwatch.com/uk/search?q=Neon%20Genesis%20Evangelion')
+    expect(watchLink.getAttribute('target')).toBe('_blank')
+    expect(watchLink.getAttribute('rel')).toBe('noopener noreferrer')
   })
 
   it('loads movie details from a direct route', async () => {
@@ -72,6 +77,11 @@ describe('episode and movie detail routes', () => {
     expect(screen.getByText('1997-07-19')).toBeTruthy()
     expect(screen.getByText('87 min')).toBeTruthy()
     expect(screen.getByText(movie.synopsis)).toBeTruthy()
+    const watchLink = screen.getByRole('link', { name: /watch here/i })
+    expect(watchLink.getAttribute('href'))
+      .toBe('https://www.justwatch.com/uk/search?q=The%20End%20of%20Evangelion')
+    expect(watchLink.getAttribute('target')).toBe('_blank')
+    expect(watchLink.getAttribute('rel')).toBe('noopener noreferrer')
   })
 
   it('shows not found for an unknown API record', async () => {
@@ -113,6 +123,7 @@ describe('character detail routes', () => {
 
     const portrait = await screen.findByRole('img', { name: 'Rei Ayanami' })
     expect(portrait.getAttribute('src')).toBe('/rei.png')
+    expect(screen.queryByRole('link', { name: /watch here/i })).toBeNull()
   })
 
   it('uses the local WebP portrait for Kaworu', async () => {
